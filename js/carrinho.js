@@ -359,13 +359,22 @@ export function renderizarCarrinho() {
  * Conecta os botões "Adicionar ao carrinho" da grade de produtos e do modal de detalhes.
  */
 function inicializarBotoesAdicionarCarrinho() {
+  const opcoesToastCarrinho = {
+    href: "loja.html#carrinho",
+    textoAcao: "Ver carrinho",
+  };
+
   const grade = document.querySelector(".grade-produtos");
   grade?.addEventListener("click", (evento) => {
     const btnAdicionar = evento.target.closest(".botao-adicionar");
     if (!btnAdicionar) return;
     const resultado = adicionarAoCarrinho(btnAdicionar.dataset.id, 1);
-    mostrarToast(resultado.mensagem, resultado.sucesso ? "sucesso" : "erro");
-    if (resultado.sucesso) renderizarCarrinho();
+    if (resultado.sucesso) {
+      renderizarCarrinho();
+      mostrarToast(resultado.mensagem, "sucesso", 3280, opcoesToastCarrinho);
+    } else {
+      mostrarToast(resultado.mensagem, "erro");
+    }
   });
 
   const btnModalAdicionar = document.getElementById("modal-btn-adicionar");
@@ -376,7 +385,7 @@ function inicializarBotoesAdicionarCarrinho() {
     const resultado = adicionarAoCarrinho(btnModalAdicionar.dataset.id, qtd);
     if (resultado.sucesso) {
       renderizarCarrinho();
-      mostrarToast(resultado.mensagem, "sucesso");
+      mostrarToast(resultado.mensagem, "sucesso", 3280, opcoesToastCarrinho);
       modal?.close();
     } else {
       const erroQtd = document.getElementById("modal-erro-qtd");

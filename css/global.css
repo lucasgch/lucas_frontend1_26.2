@@ -156,6 +156,28 @@ summary:focus-visible {
 .toast-aviso   { background-color: #b45309; }
 .toast-info    { background-color: #0369a1; }
 
+.toast-link {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+.toast-acao {
+  align-self: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  opacity: 0.9;
+}
+
+.toast-link:hover .toast-acao,
+.toast-link:focus-visible .toast-acao {
+  opacity: 1;
+}
+
 .toast-fechar {
   background: transparent;
   border: none;

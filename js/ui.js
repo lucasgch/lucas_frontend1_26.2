@@ -110,8 +110,14 @@ export function renderizarMenuDinamico() {
  * @param {string} mensagem - Texto exibido na notificação.
  * @param {'sucesso'|'erro'|'aviso'|'info'} [tipo='info'] - Estilo visual do toast.
  * @param {number} [duracaoMs=3500] - Tempo em milissegundos antes de sumir.
+ * @param {{href?: string, textoAcao?: string}} [opcoes={}] - Link opcional para tornar o conteúdo do toast clicável.
  */
-export function mostrarToast(mensagem, tipo = "info", duracaoMs = 3500) {
+export function mostrarToast(
+  mensagem,
+  tipo = "info",
+  duracaoMs = 3500,
+  { href = "", textoAcao = "" } = {},
+) {
   let container = document.getElementById("container-toasts");
   if (!container) {
     container = document.createElement("div");
@@ -126,8 +132,50 @@ export function mostrarToast(mensagem, tipo = "info", duracaoMs = 3500) {
   toast.className = `toast toast-${tipo}`;
   toast.setAttribute("role", tipo === "erro" ? "alert" : "status");
 
-  const spanTexto = document.createElement("span");
-  spanTexto.textContent = mensagem;
+  let removido = false;
+  let timerRemocao = null;
+  const removerToast = () => {
+    if (removido) return;
+    removido = true;
+    clearTimeout(timerRemocao);
+    toast.classList.add("toast-saindo");
+    setTimeout(() => toast.remove(), 220);
+  };
+
+  let conteudo;
+  if (href) {
+    const link = document.createElement("a");
+    link.href = href;
+    link.className = "toast-link";
+
+    const spanMensagem = document.createElement("span");
+    spanMensagem.textContent = mensagem;
+    link.appendChild(spanMensagem);
+
+    if (textoAcao) {
+      const spanAcao = document.createElement("span");
+      spanAcao.className = "toast-acao";
+      spanAcao.textContent = textoAcao;
+      link.appendChild(spanAcao);
+    }
+
+    link.addEventListener("click", (evento) => {
+      const urlDestino = new URL(link.href, window.location.href);
+      if (urlDestino.pathname === window.location.pathname && urlDestino.hash) {
+        const alvo = document.getElementById(urlDestino.hash.slice(1));
+        if (alvo) {
+          evento.preventDefault();
+          alvo.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+      removerToast();
+    });
+    conteudo = link;
+  } else {
+    const spanTexto = document.createElement("span");
+    spanTexto.textContent = mensagem;
+    conteudo = spanTexto;
+  }
 
   const btnFechar = document.createElement("button");
   btnFechar.type = "button";
@@ -135,16 +183,22 @@ export function mostrarToast(mensagem, tipo = "info", duracaoMs = 3500) {
   btnFechar.textContent = "×";
   btnFechar.setAttribute("aria-label", "Fechar notificação");
 
-  const removerToast = () => {
-    toast.classList.add("toast-saindo");
-    setTimeout(() => toast.remove(), 220);
-  };
-
   btnFechar.addEventListener("click", removerToast);
-  toast.append(spanTexto, btnFechar);
+  toast.append(conteudo, btnFechar);
   container.appendChild(toast);
 
-  setTimeout(removerToast, duracaoMs);
+  const agendarRemocao = () => {
+    if (removido) return;
+    clearTimeout(timerRemocao);
+    timerRemocao = setTimeout(removerToast, duracaoMs);
+  };
+
+  toast.addEventListener("mouseenter", () => clearTimeout(timerRemocao));
+  toast.addEventListener("mouseleave", agendarRemocao);
+  toast.addEventListener("focusin", () => clearTimeout(timerRemocao));
+  toast.addEventListener("focusout", agendarRemocao);
+
+  agendarRemocao();
 }
 
 /**
