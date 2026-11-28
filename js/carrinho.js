@@ -412,19 +412,44 @@ function inicializarTabelaCarrinho() {
     if (btnPasso) {
       const id = btnPasso.dataset.id;
       const delta = btnMenos ? -1 : 1;
+      const classeAcionada = btnMenos
+        ? ".btn-carrinho-menos"
+        : ".btn-carrinho-mais";
+      const classeAlternativa = btnMenos
+        ? ".btn-carrinho-mais"
+        : ".btn-carrinho-menos";
       const item = obterCarrinho().find((i) => i.produtoId === id);
       if (item && item.quantidade + delta >= 1) {
         alterarQuantidadeCarrinho(id, item.quantidade + delta);
         renderizarCarrinho();
+
+        // Restaura o foco no botão acionado (ou no botão disponível da linha) após re-renderizar o tbody
+        const linha = tabela.querySelector(`tr[data-produto-id="${id}"]`);
+        const alvoFoco =
+          linha?.querySelector(`${classeAcionada}:not(:disabled)`) ||
+          linha?.querySelector(`${classeAlternativa}:not(:disabled)`) ||
+          linha?.querySelector(".botao-remover");
+        alvoFoco?.focus();
       }
       return;
     }
 
     const btnRemover = evento.target.closest(".botao-remover");
     if (btnRemover) {
+      const linhaAtual = btnRemover.closest("tr");
+      const proximoId =
+        linhaAtual?.nextElementSibling?.dataset.produtoId ||
+        linhaAtual?.previousElementSibling?.dataset.produtoId;
       removerDoCarrinho(btnRemover.dataset.id);
       renderizarCarrinho();
       mostrarToast("Item removido do carrinho.", "info");
+
+      const proximoBotao = proximoId
+        ? tabela.querySelector(
+            `tr[data-produto-id="${proximoId}"] .botao-remover`,
+          )
+        : null;
+      proximoBotao?.focus();
     }
   });
 }
