@@ -139,6 +139,14 @@ A senha digitada pelo usuário nunca é salva em texto puro no `localStorage`. O
 
 O uso de _salt_ único por usuário garante que dois clientes com a mesma senha tenham hashes completamente diferentes no `localStorage`.
 
+### Verificação de força da senha em tempo real
+
+No formulário de cadastro (`cadastro.html`), o campo de senha exibe um indicador visual atualizado a cada caractere digitado (`input`), coordenado por `configurarCamposSenhaCadastro()` (`js/clientes.js`), `avaliarForcaSenha()` (`js/utils.js`) e `css/forms.css`:
+
+- **Avaliação dos critérios (`avaliarForcaSenha`):** classifica a senha em quatro níveis (`vazia`, `fraca`, `media` e `forte`). O requisito mínimo obrigatório exige ao menos **8 caracteres com letras e números**; senhas fora dessa regra são marcadas como `fraca` e bloqueiam o envio (`setCustomValidity`). Atendendo ao mínimo, a senha é classificada como `media` ou, se possuir **10+ caracteres com letra maiúscula ou caractere especial**, como `forte`.
+- **Feedback visual via `data-nivel`:** uma barra criada dinamicamente após o input (`.indicador-forca` / `.barra-forca-preenchimento`) e o texto de apoio (`.mensagem-erro-campo`) recebem o atributo `data-nivel` correspondente, e o CSS controla a largura (`0%`, `33%`, `66%`, `100%`), as cores (vermelho, âmbar e verde) e a transição suave sem estilos inline.
+- **Revalidação da confirmação:** sempre que a senha é alterada e o campo de confirmação já está preenchido, a igualdade entre ambos é reavaliada imediatamente.
+
 ### Preservação do histórico de compras ao excluir conta
 
 Na tela de perfil (`perfil.html`), a exclusão de conta exige confirmação em um `<dialog>` nativo (`#modal-excluir-conta`). Ao confirmar, `excluirContaCliente()` (`js/clientes.js`) executa apenas três remoções:
