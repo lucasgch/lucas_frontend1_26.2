@@ -2,8 +2,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: var(--cor-superficie);
-    border-bottom: 1px solid var(--borda);
     top: 0;
     z-index: 50;
     width: 100%;
