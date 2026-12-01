@@ -22,7 +22,7 @@ Não há servidor nem banco de dados: todos os dados ficam no `localStorage` do 
 
 ### 2.1 Clientes
 
-- [ ] - (a) **Cadastro funcional:** validar no JavaScript antes de salvar:
+- [X] - (a) **Cadastro funcional:** validar no JavaScript antes de salvar:
   - [x] - nome (mínimo de 3 caracteres, com nome e sobrenome);
   - [x] - e-mail (formato válido e único no sistema);
   - [x] - Número de telefone (formato válido e somente com números);
@@ -32,7 +32,7 @@ Não há servidor nem banco de dados: todos os dados ficam no `localStorage` do 
 - [x] - (c) **Identificador:** gerar automaticamente ID sequencial com prefixo comum (`C001`, `C002`...) a partir de um contador persistente, de modo que um ID nunca seja reutilizado, mesmo após exclusões.
 - [x] - (d) **Senha protegida:** a senha nunca deve ser armazenada em texto puro. Gerar hash SHA-256 com a API nativa `SubtleCrypto` (`crypto.subtle`) combinado a um salt aleatório por cliente. _(Observação didática: em sistemas reais isso é feito no servidor.)_
 - [x] - (e) **Edição:** em `perfil.html`, carregar os dados do cliente logado e permitir editar todos os campos, exceto o ID. Alterar a senha exige informar a senha atual. E-mail e CPF continuam únicos. Só salvar quando houver alteração e informar o resultado ao usuário.
-- [ ] - (f) **Exclusão de conta:** com confirmação em caixa de diálogo (elemento `<dialog>`). O histórico de compras deve ser preservado (ver 2.4).
+- [x] - (f) **Exclusão de conta:** com confirmação em caixa de diálogo (elemento `<dialog>`). O histórico de compras deve ser preservado (ver 2.4).
 
 _Dúvida 1_: Após a parte 1, foi informado que o CPF não poderia ser alterado. O requisito exige que todos os campos sejam editáveis, exceto o ID.
 
@@ -105,8 +105,8 @@ _Dúvida 2_: Ao excluir conta o histórico é preservado no relatório, mas não
 - [x] - **Segurança básica:** nunca inserir dados digitados pelo usuário com `innerHTML` sem escapar (usar `textContent` ou `createElement`), evitando XSS; validar todas as entradas antes de gravar.
 - [x] - **Qualidade do código:** sem variáveis globais soltas, uso de `const`/`let`, funções pequenas e com nomes claros, comentários JSDoc nas funções públicas, sem código duplicado e sem erros ou avisos no console.
 - [x] - HTML e CSS continuam válidos no W3C.
-- [ ] - **Roteiro de testes** (arquivo `TESTES.md`) com no mínimo 15 casos de teste manuais (ação, resultado esperado e resultado obtido), cobrindo casos de erro (CPF inválido, e-mail repetido, estoque insuficiente, sessão expirada, acesso sem permissão etc.).
-- [ ] - Repositório Git com `README.md` (como executar, credenciais do administrador, cupons e faixas de CEP, mapa do `localStorage`, decisões técnicas e divisão de tarefas) e commits frequentes e claros de ambos os integrantes. Uso de branches por funcionalidade é recomendado.
+- [x] - **Roteiro de testes** (arquivo `TESTES.md`) com no mínimo 15 casos de teste manuais (ação, resultado esperado e resultado obtido), cobrindo casos de erro (CPF inválido, e-mail repetido, estoque insuficiente, sessão expirada, acesso sem permissão etc.).
+- [x] - Repositório Git com `README.md` (como executar, credenciais do administrador, cupons e faixas de CEP, mapa do `localStorage`, decisões técnicas e divisão de tarefas) e commits frequentes e claros de ambos os integrantes. Uso de branches por funcionalidade é recomendado.
 
 ## 4 Apresentação
 
